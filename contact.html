@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ติดต่อ | บ้านกาแฟนอกตำรา</title>
-<meta name="description" content="บ้านกาแฟนอกตำรา ดูเมนูแล้วทัก LINE สั่งได้เลย เปิด 7 โมงเช้าถึง 5 โมงเย็น">
+<title>ติดต่อร้าน ที่อยู่ เวลาเปิด | บ้านกาแฟนอกตำรา สีลม</title>
+<meta name="description" content="ที่อยู่ เบอร์โทร ไอดี LINE และเวลาเปิดปิดของบ้านกาแฟนอกตำรา ร้านกาแฟสีลม เปิด 07:00 ถึง 17:00 น.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600&family=Mali:wght@600;700&display=swap" rel="stylesheet">
@@ -99,6 +99,39 @@ footer{text-align:center;padding:24px 20px 122px;border-top:2px dotted var(--lat
 .contact dd a{display:inline-block;padding:8px 0;color:var(--espresso);font-weight:600;text-underline-offset:5px}
 @media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
 </style>
+<!-- ข้อมูลร้านสำหรับ Google: ที่อยู่และเบอร์โทรยังเป็นตัวอย่าง และวันเปิดสมมติเป็นจันทร์ถึงศุกร์
+     แก้ให้ตรงความจริงก่อนเผยแพร่ และแก้ให้ตรงกันทุกหน้า -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "บ้านกาแฟนอกตำรา",
+  "description": "ร้านกาแฟย่านสีลม กาแฟดี ๆ ใกล้ออฟฟิศคุณ",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "เลขที่ตัวอย่าง ถนนสีลม แขวงสีลม",
+    "addressLocality": "เขตบางรัก",
+    "addressRegion": "กรุงเทพมหานคร",
+    "postalCode": "10500",
+    "addressCountry": "TH"
+  },
+  "telephone": "00-0000-0000",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "07:00",
+      "closes": "17:00"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <!--
@@ -117,7 +150,9 @@ footer{text-align:center;padding:24px 20px 122px;border-top:2px dotted var(--lat
       <li><a href="index.html">หน้าแรก</a></li>
       <li><a href="menu.html">เมนู</a></li>
       <li><a href="reviews.html">รีวิว</a></li>
+      <li><a href="booking.html">จองโต๊ะ</a></li>
       <li><a href="contact.html" aria-current="page">ติดต่อ</a></li>
+      <li><a href="members.html">หน้าสมาชิก</a></li>
     </ul>
   </div>
 </nav>
@@ -129,7 +164,7 @@ footer{text-align:center;padding:24px 20px 122px;border-top:2px dotted var(--lat
   <div class="menu">
     <section class="wrap cat" aria-label="ข้อมูลติดต่อ">
       <dl class="contact">
-        <div><dt>ที่อยู่ (ตัวอย่าง)</dt><dd>123 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพฯ 10000</dd></div>
+        <div><dt>ที่อยู่ (ตัวอย่าง)</dt><dd>เลขที่ตัวอย่าง ถนนสีลม แขวงสีลม เขตบางรัก กรุงเทพมหานคร 10500</dd></div>
         <div><dt>เบอร์โทร (ตัวอย่าง)</dt><dd><a href="tel:0000000000">00-0000-0000</a></dd></div>
         <div><dt>ไอดี LINE (ตัวอย่าง)</dt><dd><a href="https://line.me/R/ti/p/%40yourlineid">@yourlineid</a></dd></div>
         <div><dt>เวลาเปิดปิด</dt><dd>7 โมงเช้า ถึง 5 โมงเย็น (07:00 ถึง 17:00 น.)</dd></div>
@@ -142,7 +177,7 @@ footer{text-align:center;padding:24px 20px 122px;border-top:2px dotted var(--lat
     <a class="line-btn" href="https://line.me/R/ti/p/%40yourlineid">ทัก LINE สั่งเลย</a>
   </section>
 </main>
-<footer>บ้านกาแฟนอกตำรา เปิด 07:00 ถึง 17:00 น.</footer>
+<footer>บ้านกาแฟนอกตำรา ร้านกาแฟย่านสีลม เปิด 07:00 ถึง 17:00 น.</footer>
 <a class="line-btn sticky" href="https://line.me/R/ti/p/%40yourlineid">ทัก LINE สั่งเลย</a>
 <script>
   var burger=document.querySelector('.burger'), list=document.getElementById('nav-list');
