@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดต่อ | บ้านกาแฟนอกตำรา</title>
+<meta name="description" content="บ้านกาแฟนอกตำรา ดูเมนูแล้วทัก LINE สั่งได้เลย เปิด 7 โมงเช้าถึง 5 โมงเย็น">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;600&family=Mali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--espresso:#3B2317;--coffee:#6F4A2F;--latte:#C9A27A;--cream:#F6EBD9;--milk:#FFF9EF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Thai Looped","Noto Sans Thai",Tahoma,sans-serif;background:var(--cream);color:var(--espresso);font-size:17px;line-height:1.7}
+h1,h2,h3{font-family:"Mali","IBM Plex Sans Thai Looped",Tahoma,sans-serif;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a:focus-visible{outline:3px solid var(--coffee);outline-offset:4px}
+
+.nav{position:sticky;top:0;z-index:10;background:var(--espresso);color:var(--cream)}
+.nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;min-height:60px}
+.nav a{color:var(--cream);text-decoration:none}
+.nav a:focus-visible,.burger:focus-visible{outline:3px solid var(--latte);outline-offset:-3px}
+.brand{font-family:"Mali",Tahoma,sans-serif;font-weight:700}
+.burger{display:none;background:none;border:0;color:var(--cream);width:48px;height:48px;margin-right:-10px;cursor:pointer;align-items:center;justify-content:center}
+.burger svg{width:28px;height:28px}
+.nav ul{list-style:none;width:100%;padding-bottom:8px}
+.nav li a{display:block;padding:12px 4px;border-top:1px solid var(--coffee)}
+.nav li a[aria-current="page"]{font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.js .burger{display:flex}
+.js .nav ul{display:none}
+.js .nav ul.open{display:block}
+.menu{scroll-margin-top:60px}
+
+.hero{display:grid;gap:28px;padding-top:36px;padding-bottom:48px;position:relative}
+h1{font-size:clamp(2.4rem,11vw,4.2rem);font-weight:700}
+h1 span{display:block}
+.slogan{font-size:clamp(1.15rem,5vw,1.5rem);color:var(--coffee);margin-top:8px}
+.hours{margin:14px 0 24px;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.line-btn{display:inline-block;background:#06C755;color:#fff;font-family:"Mali",Tahoma,sans-serif;font-weight:700;font-size:1.55rem;text-decoration:none;text-align:center;padding:19px 48px;border-radius:60px}
+.line-btn:hover{background:#05A847}
+.actions .line-btn{display:none}
+.menu-link{color:var(--espresso);font-weight:600;text-underline-offset:5px;padding:10px 0}
+
+.photo{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--coffee);background:#EBD9BD;color:var(--espresso);font-size:.85rem;line-height:1.5;padding:8px}
+.hero-photo{position:relative}
+.hero-photo .photo{aspect-ratio:4/3;border-radius:200px 200px 18px 18px;position:relative;font-size:1rem}
+/* รอยแก้วกาแฟ: ของตกแต่ง "นอกตำรา" */
+.stain{position:absolute;width:130px;height:130px;right:-14px;bottom:-34px;border-radius:50%;border:7px solid rgba(111,74,47,.32);border-left-color:rgba(111,74,47,.1);transform:rotate(25deg);pointer-events:none}
+.stain::after{content:"";position:absolute;inset:4px -3px -2px 5px;border-radius:50%;border:2px solid rgba(111,74,47,.25)}
+.hero{overflow:hidden}
+
+.menu{background:var(--milk);padding:52px 0;border-radius:32px 32px 0 0}
+h2{font-size:clamp(1.7rem,7vw,2.3rem);margin-bottom:24px}
+.list{list-style:none;display:grid;gap:4px 40px}
+.item{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:2px dotted var(--latte)}
+.thumb{width:92px;height:92px;flex:none;border-radius:16px;font-size:.72rem;overflow:hidden}
+.info{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+h3{font-size:1.15rem}
+.price{font-weight:600;white-space:nowrap}
+.info p{color:var(--coffee);font-size:.95rem}
+
+.why{background:var(--espresso);color:var(--cream);padding:52px 0}
+.points{list-style:none;display:grid;gap:28px}
+.points li{border-top:2px solid var(--coffee);padding-top:16px}
+.points h3{color:var(--milk);margin-bottom:4px}
+
+.order{text-align:center;padding:56px 20px}
+.order h2{margin-bottom:4px}
+.order p{margin-bottom:22px}
+.order .line-btn{width:100%;max-width:440px;font-size:1.7rem;padding:23px}
+footer{text-align:center;padding:24px 20px 122px;border-top:2px dotted var(--latte);font-size:.95rem}
+.sticky{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 4px 18px rgba(59,35,23,.35);border:2px solid var(--cream)}
+
+@media(min-width:760px){
+  .js .burger{display:none}
+  .nav ul,.js .nav ul{display:flex;gap:32px;width:auto;padding:0}
+  .nav li a{border:0}
+  .hero{grid-template-columns:1.1fr 1fr;align-items:center;gap:56px;padding-top:72px;padding-bottom:88px}
+  h1{font-size:clamp(3rem,5.6vw,4.2rem)}
+  .hero-photo .photo{aspect-ratio:4/5;max-height:500px;width:100%}
+  .list{grid-template-columns:1fr 1fr}
+  .points{grid-template-columns:repeat(3,1fr)}
+  .sticky{display:none}
+  .actions .line-btn{display:inline-block}
+  footer{padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.page-head{padding-top:32px;padding-bottom:32px}
+.page-head h1{font-size:clamp(2.2rem,9vw,3.4rem)}
+.page-head p{color:var(--coffee);font-size:1.15rem}
+.cat+.cat{margin-top:44px}
+.contact{display:grid;gap:0 40px}
+.contact div{padding:18px 0;border-bottom:2px dotted var(--latte)}
+.contact dt{font-family:"Mali",Tahoma,sans-serif;font-weight:700;font-size:1.15rem}
+.contact dd a{display:inline-block;padding:8px 0;color:var(--espresso);font-weight:600;text-underline-offset:5px}
+@media(min-width:760px){.contact{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<!--
+  วิธีแก้ไข
+  1) ลิงก์และไอดี LINE: ค้นหา yourlineid แล้วใส่ของร้านแทน
+  2) เบอร์โทร: แก้ทั้ง tel:0000000000 และ 00-0000-0000
+  3) ที่อยู่: แก้ข้อความ แล้วลบคำว่า (ตัวอย่าง) ออก
+-->
+<nav class="nav" aria-label="เมนูหลัก">
+  <div class="wrap">
+    <a class="brand" href="index.html">บ้านกาแฟนอกตำรา</a>
+    <button class="burger" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="nav-list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <ul id="nav-list">
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="menu.html">เมนู</a></li>
+      <li><a href="reviews.html">รีวิว</a></li>
+      <li><a href="contact.html" aria-current="page">ติดต่อ</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="wrap page-head">
+  <h1>ติดต่อเรา</h1>
+  <p>กาแฟดี ๆ ใกล้ออฟฟิศคุณ</p>
+</header>
+<main>
+  <div class="menu">
+    <section class="wrap cat" aria-label="ข้อมูลติดต่อ">
+      <dl class="contact">
+        <div><dt>ที่อยู่ (ตัวอย่าง)</dt><dd>123 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพฯ 10000</dd></div>
+        <div><dt>เบอร์โทร (ตัวอย่าง)</dt><dd><a href="tel:0000000000">00-0000-0000</a></dd></div>
+        <div><dt>ไอดี LINE (ตัวอย่าง)</dt><dd><a href="https://line.me/R/ti/p/%40yourlineid">@yourlineid</a></dd></div>
+        <div><dt>เวลาเปิดปิด</dt><dd>7 โมงเช้า ถึง 5 โมงเย็น (07:00 ถึง 17:00 น.)</dd></div>
+      </dl>
+    </section>
+  </div>
+  <section class="order">
+    <h2>วันนี้รับแก้วไหนดี</h2>
+    <p>บอกเมนู ความหวาน และเวลาที่จะมารับ</p>
+    <a class="line-btn" href="https://line.me/R/ti/p/%40yourlineid">ทัก LINE สั่งเลย</a>
+  </section>
+</main>
+<footer>บ้านกาแฟนอกตำรา เปิด 07:00 ถึง 17:00 น.</footer>
+<a class="line-btn sticky" href="https://line.me/R/ti/p/%40yourlineid">ทัก LINE สั่งเลย</a>
+<script>
+  var burger=document.querySelector('.burger'), list=document.getElementById('nav-list');
+  function setMenu(open){
+    list.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open);
+    burger.setAttribute('aria-label',open?'ปิดเมนู':'เปิดเมนู');
+  }
+  burger.addEventListener('click',function(){setMenu(!list.classList.contains('open'))});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&list.classList.contains('open')){setMenu(false);burger.focus()}});
+</script>
+</body>
+</html>
